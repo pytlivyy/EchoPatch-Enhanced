@@ -139,6 +139,7 @@ Fixes bugs in the game's weapon animations, shipped as data archives (see [Data 
 - Crouched reloads out of step with the standing ones (shotgun, G2A2, Type-7, VES advanced rifle), causing doubled or missing reload sounds.
 - Penetrator crouched reload sounds playing at the wrong time.
 - Laser carbine battery misaligned during reloads (Extraction Point and Perseus Mandate).
+- Minigun trigger finger letting go while firing, and never pressing the trigger when crouched (Extraction Point and Perseus Mandate).
 
 > **Note**: Building from source packs the `data` folder into these archives automatically and requires Python 3 on the `PATH`.
 
