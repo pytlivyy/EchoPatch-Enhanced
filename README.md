@@ -148,6 +148,7 @@ Fixes bugs in the game's weapon animations, shipped as data archives (see [Data 
 - G2A2 ejecting one casing for a two-round burst.
 - Crouched reloads out of step with the standing ones (shotgun, G2A2, Type-7, VES advanced rifle), causing doubled or missing reload sounds.
 - Penetrator crouched reload sounds playing at the wrong time.
+- Missile launcher crouched reload missing its second and third sounds.
 - Laser carbine battery misaligned during reloads (Extraction Point and Perseus Mandate).
 - Minigun trigger finger letting go while firing, and never pressing the trigger when crouched (Extraction Point and Perseus Mandate).
 
