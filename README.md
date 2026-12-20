@@ -2,477 +2,95 @@
   <img src="assets/EchoPatch_Enhanced_Logo.gif" style="max-width:75%">
 </p>
 
-Modernizes F.E.A.R. and its expansions with HUD scaling, high-framerate optimizations, controller support, and other quality-of-life enhancements. It aims to be as non-intrusive as possible, applying runtime patches only, with no gameplay changes by default.
+EchoPatch Enhanced is a fork of [EchoPatch](https://github.com/Wemino/EchoPatch) by Wemino. It gives F.E.A.R., Extraction Point and Perseus Mandate an extra layer of polish, with more bug fixes and refinements, while keeping the gameplay true to its original design.
 
-Enhanced edition builds on EchoPatch to give F.E.A.R., Extraction Point and Perseus Mandate an extra layer of polish, with more bug fixes and refinements while keeping the gameplay true to its original design.
+It includes every EchoPatch feature. This page lists only what Enhanced changes or adds. For everything else, see the [EchoPatch README](https://github.com/Wemino/EchoPatch#readme).
+
+**Built on the latest EchoPatch `main` branch**
 
 ## How to Install
-> [!NOTE]  
-> Compatible with F.E.A.R. Ultimate Shooter Edition (Steam) and F.E.A.R. Platinum (GOG).  
-> All features are compatible with Extraction Point and Perseus Mandate.  
+> [!NOTE]
+> Compatible with F.E.A.R. Ultimate Shooter Edition (Steam) and F.E.A.R. Platinum (GOG), including Extraction Point and Perseus Mandate.
 >
-> **Download**: [EchoPatch.zip](https://github.com/pytlivyy/EchoPatch-Enhanced/releases/latest/download/EchoPatch.zip)  
-> Extract the contents of the zip file into the game's folder, in the same directory as the `FEAR.exe` file.  
-> On first launch, EchoPatch will prompt to apply a [LAA patch](#laa-patcher) if needed to prevent loading issues.  
-> This prompt will not appear for the GOG version, as the LAA patch is already applied there.
+> **Download** EchoPatchEnhanced.zip from the [latest release](https://github.com/pytlivyy/EchoPatch-Enhanced/releases/latest).
+> Extract the zip into the game's folder, next to `FEAR.exe`. Setup otherwise follows the [EchoPatch instructions](https://github.com/Wemino/EchoPatch#how-to-install).
 
 > [!WARNING]
-> The GOG version defaults to a 60 FPS cap.  
-> To unlock higher framerates, modify the `dxwrapper.ini` file by setting `LimitPerFrameFPS` from **60** to **0**.  
-> This change enables compatibility with the `HighFPSFixes` optimizations.
-
-> [!WARNING]
-> **Windows Defender Controlled Folder Access** (rare): If saves or settings are not persisting, Windows Defender may be blocking access to the save folder. Go to **Windows Defender > Controlled Folder Access > Add an allowed app** and add the game executable.
+> Installing over EchoPatch replaces it, and the zip's `EchoPatch.ini` overwrites yours, resetting your settings. To keep them, back up your `EchoPatch.ini` first. Options missing from an older ini use their defaults.
 
 ### Data Mods
+Some fixes change the game's own animation data, so they ship as three arch00 files. The game loads them through its `Default.archcfg`, which needs a one-time edit per game. Updates only replace the archive files.
+
+| Game | Copy into | Add to `Default.archcfg` |
+|---|---|---|
+| F.E.A.R. | the game's folder | `EchoPatch.arch00` as the last line |
+| Extraction Point | the `FEARXP` folder | `../EchoPatch.arch00`, then `EchoPatchXP.arch00`, just before the `Game` line |
+| Perseus Mandate | the `FEARXP2` folder | `EchoPatchXP2.arch00` just before the `Game` line |
+
+Extraction Point loads the base game's `EchoPatch.arch00` through `../`, the same way it loads the base game's own archives. Placing the lines after the game's archives lets the fixes override the game's files, while loose files in the `Game` folder still override everything.
+
 > [!NOTE]
-> The releases include three arch00 files that add fixes, improvements and new features to the game's data. The game loads them through its `Default.archcfg`, so each game's file needs a one-time edit, shown below. Updates replace the archive files.
->
-> | Game | Copy into | Add to `Default.archcfg` |
-> |---|---|---|
-> | F.E.A.R. | the game's folder | `EchoPatch.arch00` as the last line |
-> | Extraction Point | the `FEARXP` folder | `../EchoPatch.arch00`, then `EchoPatchXP.arch00`, just before the `Game` line |
-> | Perseus Mandate | the `FEARXP2` folder | `EchoPatchXP2.arch00` just before the `Game` line |
->
-> Extraction Point uses the base game's `EchoPatch.arch00` through `../`, the same way it loads the base game's own archives, so only `EchoPatchXP.arch00` goes in the `FEARXP` folder.  
-> Placing the lines after the game's archives lets the fixes override the game's files, while loose files in the `Game` folder still override everything.
+> Building from source packs the `data` folder into these archives automatically and requires Python 3 on the `PATH`.
 
-### Steam Deck/Linux Specific Instructions (Windows users can skip this)
-> [!WARNING]
-> On Steam Deck, change the controller configuration to `Gamepad With Joystick Trackpad` for controller support.
+## New Options
+Added to `EchoPatch.ini`. All are enabled by default.
 
-# Features
+| Option | Section | What it does |
+|---|---|---|
+| `PlayerAnimationFixes` | `[Fixes]` | Fixes player body animation bugs, like run animations freezing after a kick or playing in the air |
+| `UnifyWeaponCameraPosition` | `[Display]` | Keeps the camera in the same spot for every weapon. When disabled, the shift is eased instead |
+| `FixCameraPitchSnap` | `[Display]` | Eases the view instead of snapping it up when crouching or moving while looking down |
 
-## HUD Scaling
-- Dynamically scales HUD elements (texts, crosshair, icons) relative to screen resolution.  
-- Adjust `HUDCustomScalingFactor` in `EchoPatch.ini` to customize overall HUD scaling.
-- Adjust `SmallTextCustomScalingFactor` for independent scaling of smaller text (e.g., subtitles).
+## Changelog
+Changes are grouped by what they change:
+- **Game Bug Fixes**: bugs in the original games.
+- **EchoPatch Fixes**: bugs in EchoPatch's own features.
+- **EchoPatch Enhancements**: improvements to existing EchoPatch features.
+- **Enhancements**: improvements to the games that are new in Enhanced.
+- **Additions**: new features.
+- **Data Mod Fixes**: fixes to the game's own data files. These need the one-time [Data Mods](#data-mods) setup.
 
-<div align="center">
-  <table>
-    <tr>
-      <td width="50%"><img style="width:100%" src="https://raw.githubusercontent.com/Wemino/EchoPatch/main/assets/4K_HUD_Normal.png"></td>
-      <td width="50%"><img style="width:100%" src="https://raw.githubusercontent.com/Wemino/EchoPatch/main/assets/4K_HUD_Scaled.png"></td>
-    </tr>
-    <tr>
-      <td align="center">4K Vanilla</td>
-      <td align="center">4K EchoPatch</td>
-    </tr>
-  </table>
-</div>
+All changes below are in the `main` branch. Each release's notes list the changes it includes.
 
-> **Note**: The base resolution (1024×768) is used as the reference for scaling, ensuring the HUD retains its original proportions and appearance on all higher resolutions.
+🟢 = also merged into EchoPatch. Games are noted where a fix doesn't apply to all three.
 
-## High FPS Fixes
-Resolves multiple issues at high framerates (particularly when using Slow-Mo):
-- Havok ragdoll physics instability.
-- Water physics instability.
-- Excessive water splash effect repetitions.
-- Frozen FX effects.
-- Oversized particles.
-- Overly dampened velocity when jumping out of water.
-- Velocity dampening when jumping and landing.
-- Walking animation prematurely reverting to idle, causing camera stutter.
-- Inability to perform a jump kick.
-- Excessive sliding on sloped surfaces.
-- Slow-motion charge and timer desynchronization.
-- Degraded AI reactions.
-- Turning barely affecting weapon accuracy.
-- Explosions pushing the player too far.
-- Repeated damage effects from fire and other hazards.
+**Game Bug Fixes**
+- The view jumping when switching to the Shotgun, Chain Lightning Gun, SMG, Minigun or Laser Carbine, and bumping when switching weapons while crouched [`UnifyWeaponCameraPosition`].
+- The view snapping up when crouching or starting to move while looking down [`FixCameraPitchSnap`].
+- The next weapon flashing in the previous weapon's hands when switching quickly [`WeaponFixes`].
+- The player's shadow snapping to the next weapon's pose when switching [`WeaponFixes`].
+- Run animations freezing on their last frame, or stopping and restarting, after a kick [`PlayerAnimationFixes`].
+- Running or walking off a ledge playing the run animation in the air instead of the fall animation [`PlayerAnimationFixes`].
+- A weapon melee playing before the slide kick when looking down [`PlayerAnimationFixes`]. *XP, XP2*
+- 🟢 Doors placed at an angle, like many double doors, refusing to open or close, or swinging into the player, players getting stuck in doors, and doors staying shut when used while touching them [`FixDoorCollision`].
+- Weapon model's reload animation restarting before the arms finish, making the SMG magazine disappear at the end of a reload [`WeaponFixes`].
+- Weapon model's animation restarting when crouching or standing up during a reload [`WeaponFixes`].
 
-## Optimized Save Performance
-Dramatically reduces save times by buffering file operations in memory instead of writing directly to disk.  
-The game performs hundreds of thousands of individual WriteFile calls per save (over 220,000 for a typical 2MB save file), causing multi-second delays even on high-end hardware.
+**EchoPatch Enhancements**
+- **Custom FOV rebuilt**, up to 110. Moving the camera forward to keep the weapon in frame, as EchoPatch's Custom FOV does, stretches whatever is nearest the camera. Enhanced keeps the camera at the player's eyes and draws the arms and weapon exactly as they look at the game's default FOV of 70, the framing every weapon model and animation was made for:
+  - Weapons keep their original shape at any FOV, with no stretched hands or weapon backs.
+  - Details meant to stay on screen stay there, like the Laser Carbine's ammo counter, which otherwise drops out of view above 90.
+  - Parts of reloads meant to stay off screen stay hidden, like the Penetrator's magazine swinging back up.
+  - Looking down, the arms no longer clip through the legs, and the arms and weapon cast true-size shadows.
+  - The camera never sits ahead of the body or closer to walls than the game intends.
 
-## Fast VRAM Detection
-Replaces the slow legacy DxDiag VRAM scan with instant DXGI detection, speeding up startup and performance settings access.
+**Additions**
+- Data mod archives for fixes to the game's animation data. See [Data Mods](#data-mods).
 
-## Shader Validation Caching
-Speeds up level loading by validating each shader technique only once instead of every time its shader is loaded.  
-
-## Reduced Texture Memory
-Reduces memory usage by keeping textures in video memory only, instead of also storing a copy of them in the game's memory.  
-Disabled by default, set `ReduceTextureMemory = 1` in `EchoPatch.ini` to enable.
-
-> **Note**: This option is experimental.
-
-## Input & Frame Drop Fixes
-- **FPS Drop Fix**: Prevents framerate drops by stopping the game from initializing all HID devices as controllers.  
-- **Input Lag Fix**: Disables the `SetWindowsHookEx` call to reduce input lag.
-
-## Nvidia Rendering Fix
-Resolves rendering issues such as shadow flickering and inversion on Nvidia GPUs.  
-The engine draws its world geometry with vertex indices too large for these drivers, the fix moves that offset to where they handle it.
-
-## Framerate Limiter
-Adds an **FPS Limit** setting to Options → Display.  
-
-<div align="center">
-  <table>
-    <tr>
-      <td width="75%"><img style="width:100%" src="https://raw.githubusercontent.com/Wemino/EchoPatch/main/assets/FPSLimitMenu.png"></td>
-    </tr>
-    <tr>
-      <td align="center">Display Options Menu</td>
-    </tr>
-  </table>
-</div>
-
-The framerate can also be capped to any value with `OverrideMaxFPS` in `EchoPatch.ini`, whether VSync is enabled or not.  
-
-## Weapon Fixes
-Addresses several weapon-related issues:
-- Fix Aim/Zoom not working when loading a save during a cutscene.
-- Automatic weapons stuck in firing animation when loading a save made mid-fire.
-- Weapon cycling not working when there's an empty slot between two weapons.
-- Weapon model position not updating correctly after reloading a save with the same weapon equipped.
-- The next weapon flashing in the previous weapon's hands when switching quickly.
-- The player's shadow snapping to the next weapon's pose when switching.
-
-> **Note**: These issues were partially fixed in the Extraction Point and Perseus Mandate expansions.
-
-## Player Animation Fixes
-Addresses player body animation bugs:
-- Run animations freezing on their last frame, or stopping and restarting, after a kick.
-- Running or walking off a ledge playing the run animation in the air instead of the fall animation.
-- A weapon melee playing before the slide kick when looking down (Extraction Point and Perseus Mandate).
-
-> **Note**: Runs that briefly restart while running steadily, with no kick, are fixed by `HighFPSFixes`.
-
-## Animation Data Fixes
-Fixes bugs in the game's weapon animations, shipped as data archives (see [Data Mods](#data-mods)):
+**Data Mod Fixes** ([setup](#data-mods))
+- Missile launcher crouched reload missing its second and third sounds.
+- Minigun trigger finger letting go while firing, and never pressing the trigger when crouched. *XP, XP2*
 - Shotgun pump lagging behind the hand when cocking.
 - SMG not ejecting casings while aiming or on the first and last round of a burst, and ejecting extra casings during long bursts.
 - SMG delay before the first shot when crouched and aiming.
 - G2A2 ejecting one casing for a two-round burst.
-- Crouched reloads out of step with the standing ones (shotgun, G2A2, Type-7, VES advanced rifle), causing doubled or missing reload sounds.
+- Crouched reloads out of step with the standing ones (Shotgun, G2A2, Type-7, VES advanced rifle), causing doubled or missing reload sounds.
 - Penetrator crouched reload sounds playing at the wrong time.
-- Missile launcher crouched reload missing its second and third sounds.
-- Laser carbine battery misaligned during reloads (Extraction Point and Perseus Mandate).
-- Minigun trigger finger letting go while firing, and never pressing the trigger when crouched (Extraction Point and Perseus Mandate).
+- Laser carbine battery misaligned during reloads. *XP, XP2*
 
-> **Note**: Building from source packs the `data` folder into these archives automatically and requires Python 3 on the `PATH`.
-
-## Controller Support
-
-Supports Xbox, PlayStation, and Nintendo Switch controllers via SDL3.
-
-| Controller Input                 | Action                              |
-|----------------------------------|-------------------------------------|
-| **Left Analog Stick**            | Move                                |
-| **Right Analog Stick**           | Aim                                 |
-| **Left Analog Stick** (Press)    | Use Health Kit                      |
-| **Right Analog Stick** (Press)   | Toggle Flashlight                   |
-| **South** (A / Cross)            | Jump                                |
-| **East** (B / Circle)            | Crouch                              |
-| **West** (X / Square)            | Reload / Interact                   |
-| **North** (Y / Triangle)         | Toggle Slow-Motion                  |
-| **RT / R2 / ZR**                 | Fire                                |
-| **LT / L2 / ZL**                 | Aim / Zoom                          |
-| **RB / R1 / R**                  | Melee                               |
-| **LB / L1 / L**                  | Throw Grenade                       |
-| **D-Pad Up**                     | Next Weapon (Hold: Drop Weapon)     |
-| **D-Pad Down**                   | Next Grenade (Hold: Holster Weapon) |
-| **D-Pad Left**                   | Lean Left                           |
-| **D-Pad Right**                  | Lean Right                          |
-| **Back / Share / −**             | Mission Status (Hold: Quick Save)   |
-| **Start / Options / +**          | Pause Menu (Hold: Quick Load)       |
-| **Share / Capture**              | Holster Weapon                      |
-| **Right Paddle 1**               | Center View                         |
-
-> **Note**: Buttons support hold actions for secondary commands. Configure the button mapping, hold bindings and duration in-game (see below) or via `EchoPatch.ini`. See [COMMANDS.md](https://github.com/Wemino/EchoPatch/blob/main/COMMANDS.md) for the full list of command IDs.
-
-### Rumble
-Supports controller vibration feedback.  
-Enable with `RumbleEnabled = 1` in `EchoPatch.ini`.
-
-### Gyro Aiming
-Enables motion-controlled aiming using the controller's gyroscope for supported controllers (DualShock 4, DualSense, Switch Pro Controller).
-
-Configurable in the `[Controller]` section of `EchoPatch.ini`:
-- `GyroEnabled`: Set to `1` to enable gyro aiming.
-- `GyroAimingMode`: Determines when gyro is active (`0` = Always On, `1` = Aiming Only, `2` = Hip Fire Only).
-- `GyroCalibrationPersistence`: Set to `1` to save calibration data for automatic loading on reconnect if the controller has a unique serial number.
-
-> **Note**: If you experience gyro drift, place the controller on a stable surface for a few seconds to calibrate.
-
-### Additional Feature (PlayStation controllers)
-- **Touchpad**: Mouse cursor control (DualShock 4/DualSense)
-
-Customizable alongside sensitivity settings within the `[Controller]` section of `EchoPatch.ini`.
-> **Note**: Hotplugging is supported, connect or disconnect controllers at any time without restarting the game.  
-
-Some controller settings from `EchoPatch.ini` can also be adjusted directly in-game via a custom menu accessible from Options → Controls → Configure joystick/gamepad.
-
-The **Button Mapping** sub-menu of this screen assigns a press action and a hold action to every button, grouped by face buttons, shoulders & triggers, D-Pad, sticks & menu buttons, and extra buttons (Share/Capture and back paddles). It also sets the hold duration and restores the default mapping. Changes apply immediately and are saved to `EchoPatch.ini`.
-
-<div align="center">
-  <table>
-    <tr>
-      <td width="75%"><img style="width:100%" src="https://raw.githubusercontent.com/Wemino/EchoPatch/main/assets/ControllerMenu.png"></td>
-    </tr>
-    <tr>
-      <td align="center">Controller Settings Menu</td>
-    </tr>
-  </table>
-</div>
-
-## Keyboard Input Fix
-Corrects key mapping on non-English layouts by using hardware scan codes and fixing misreported DirectInput key names. Prevents "[unassigned]" entries on first launch, after resetting controls, or when reassigning keys.
-
-## Widescreen Resolution Support for Extraction Point
-Removes 4:3 restriction so all widescreen resolutions are available.
-
-## LAA Patcher
-Applies a Large Address Aware patch to allow up to 4 GB of memory (default 2 GB), which can resolve loading issues such as the "Disconnected from server" error.  
-The behavior of this option can be edited by setting `CheckLAAPatch` in the `[Fixes]` section of `EchoPatch.ini`.
-
-> **Note**: The patch is not offered when the game can already use 4 GB of memory, which is the case with Proton (Steam Deck/Linux).  
-
-> **Note**: The Steam version cannot start when Windows forces the randomization of its executable (Mandatory ASLR), as the Steam DRM does not support it.  
-> EchoPatch detects this problem and offers to patch the executable and restart the game.  
-> The other solution is to turn off **Force randomization for images (Mandatory ASLR)** for `FEAR.exe` in **Windows Security > App & browser control > Exploit protection settings > Program settings**.
-
-## Persistent World State
-Keeps objects (bodies, blood stains, debris, bullet holes, shell casings, glass shards…) from despawning.
-
-With `SavePersistentWorldState`, the blood stains, bullet holes, debris, shell casings and the blood on the bodies are also saved in a `.pws` file next to each save file and restored when the save is loaded.
-
-The number of shell casings and bullet holes kept in the world can be raised with `MaxShellCasings` and `ExtraBulletHoles` in `EchoPatch.ini`.
-
-## Supersampling (SSAA)
-Renders the 3D scene at a higher internal resolution and downscales it to the display resolution, providing high-quality anti-aliasing.  
-Unlike the in-game FSAA option, which cannot be combined with soft shadows, SSAA is fully compatible with them, allowing both to be enabled at the same time.
-
-- **SSAAScale** (`SSAAScale` in `EchoPatch.ini`): Internal resolution scale factor. The default value of `1.0` renders at native resolution (equivalent to disabled), any other value enables supersampling.
-
-<div align="center">
-  <table>
-    <tr>
-      <td width="50%"><img style="width:100%" src="https://raw.githubusercontent.com/Wemino/EchoPatch/main/assets/SSAA_Off.png"></td>
-      <td width="50%"><img style="width:100%" src="https://raw.githubusercontent.com/Wemino/EchoPatch/main/assets/SSAA_On.png"></td>
-    </tr>
-    <tr>
-      <td align="center">Vanilla</td>
-      <td align="center">SSAA 2.0</td>
-    </tr>
-  </table>
-</div>
-
-> **Note**: FSAA is automatically turned off when supersampling is enabled, as the two are incompatible. Supersampling has a significant performance cost, a value of `2.0` renders 4x as many pixels.
-
-## HD Reflections & Displays
-Improves resolution quality of reflective surfaces and displays.
-
-<div align="center">
-  <table>
-    <tr>
-      <td width="50%"><img style="width:100%" src="https://raw.githubusercontent.com/Wemino/EchoPatch/main/assets/HD_Render_Off.png"></td>
-      <td width="50%"><img style="width:100%" src="https://raw.githubusercontent.com/Wemino/EchoPatch/main/assets/HD_Render_On.png"></td>
-    </tr>
-    <tr>
-      <td align="center">Vanilla</td>
-      <td align="center">HD Display</td>
-    </tr>
-  </table>
-</div>
-
-## Aspect Ratio Blur Fixes
-Corrects post-process blur effects that were hardcoded for a 4:3 aspect ratio.  
-On the original shaders the blur kernel size does not scale with the display resolution, so the effect stretches horizontally as the aspect ratio widens, becoming increasingly smeared at 16:9 and severe at ultrawide resolutions. The fixed shaders derive the kernel from the actual resolution, keeping the blur consistent at any aspect ratio.
-
-This applies to:
-- **Soft shadow blur**: the blur pass used to soften dynamic shadows.
-- **Screen blur**: the blur material applied to objects seen through blurred surfaces.
-
-<div align="center">
-  <table>
-    <tr>
-      <td width="50%"><img style="width:100%" src="https://raw.githubusercontent.com/Wemino/EchoPatch/main/assets/ShadowBlur_Off.png"></td>
-      <td width="50%"><img style="width:100%" src="https://raw.githubusercontent.com/Wemino/EchoPatch/main/assets/ShadowBlur_On.png"></td>
-    </tr>
-    <tr>
-      <td align="center">Vanilla 32:9</td>
-      <td align="center">Fixed Soft Shadow Blur</td>
-    </tr>
-  </table>
-</div>
-
-<div align="center">
-  <table>
-    <tr>
-      <td width="50%"><img style="width:100%" src="https://raw.githubusercontent.com/Wemino/EchoPatch/main/assets/ScreenBlur_Off.png"></td>
-      <td width="50%"><img style="width:100%" src="https://raw.githubusercontent.com/Wemino/EchoPatch/main/assets/ScreenBlur_On.png"></td>
-    </tr>
-    <tr>
-      <td align="center">Vanilla 32:9</td>
-      <td align="center">Fixed Screen Blur</td>
-    </tr>
-  </table>
-</div>
-
-## Translucent Rendering Fixes
-- **Glass Lighting**: Blood and smoke behind a glass no longer look too bright when lit by the flashlight.
-- **Smoke & Decals**: Blood marks no longer show through the smoke in front of them, and decals on walls and floors are lit correctly.
-
-<div align="center">
-  <table>
-    <tr>
-      <td width="50%"><img style="width:70%" src="https://raw.githubusercontent.com/Wemino/EchoPatch/main/assets/TranslucentRendering_Off.png"></td>
-      <td width="50%"><img style="width:70%" src="https://raw.githubusercontent.com/Wemino/EchoPatch/main/assets/TranslucentRendering_On.png"></td>
-    </tr>
-    <tr>
-      <td align="center">Vanilla</td>
-      <td align="center">Fixed Translucent Rendering</td>
-    </tr>
-  </table>
-</div>
-
-## No Model LOD Bias
-Disable LOD bias to render models at full quality at any distance.
-
-<div align="center">
-  <table>
-    <tr>
-      <td width="50%"><img style="width:100%" src="https://raw.githubusercontent.com/Wemino/EchoPatch/main/assets/NoLODBias_Off.png"></td>
-      <td width="50%"><img style="width:100%" src="https://raw.githubusercontent.com/Wemino/EchoPatch/main/assets/NoLODBias_On.png"></td>
-    </tr>
-    <tr>
-      <td align="center">Vanilla</td>
-      <td align="center">No Model LOD Bias</td>
-    </tr>
-  </table>
-</div>
-
-## Improved Mipmap Bias
-Improves texture sharpness at a distance by reducing mipmap bias. Certain textures such as characters, FX effects, and vehicles are rendered at higher detail, while textures that appear blurry at a distance like fences are selectively rendered at maximum quality. Other textures use a moderate bias to prevent shimmering artifacts.
-
-## Mouse Aim Multiplier
-Multiplier applied to mouse aiming to compensate for high sensitivity (does not affect profile settings).  
-Set `MouseAimMultiplier` in `EchoPatch.ini` (default `1.0`).
-
-## Custom FOV
-Overrides the default 70° field of view, up to 110°, improving on the previous viewmodel correction. Instead of moving the camera forward, the camera stays at the player's eyes and the arms and weapon are drawn as they look at 70°, the view their models and animations were made for. Weapons keep their shape and details at any FOV, such as the Laser Carbine's ammo counter, reload animations look as designed, the arms no longer clip through the legs when looking down, and the body and its shadow line up with the world.  
-Set `CustomFOV` in `EchoPatch.ini` (0 = disabled).
-
-## Weapon Camera Position
-A few weapons' animations hold the camera in a different spot, so the view jumps when switching to them: the Shotgun and Chain Lightning Gun to the right, the SMG and Minigun to the left, and the Laser Carbine down and forward. The crouched Minigun also sits to the left, and crouched, the camera bumps slightly when switching between the SMG, Minigun, Cannon, Missile Launcher, Plasma weapon or Grenade Launcher and the other weapons.  
-`UnifyWeaponCameraPosition = 1` (default) puts the camera in the same spot for every weapon, standing or crouched, with the arms and weapon moving along. With it disabled, the shift is eased instead.
-
-## Camera Pitch Snap Fix
-Crouching or starting to move while looking down lowers how far you can look down, and the view snapped up to the new limit. With `FixCameraPitchSnap = 1` (default) it eases there instead.
-
-## Disable Letterboxing
-Disables cutscene letterboxing when `DisableLetterbox = 1` in `EchoPatch.ini`.
-
-<div align="center">
-  <table>
-    <tr>
-      <td width="50%"><img style="width:100%" src="https://raw.githubusercontent.com/Wemino/EchoPatch/main/assets/Letterbox_On.png"></td>
-      <td width="50%"><img style="width:100%" src="https://raw.githubusercontent.com/Wemino/EchoPatch/main/assets/Letterbox_Off.png"></td>
-    </tr>
-    <tr>
-      <td align="center">Vanilla</td>
-      <td align="center">Letterbox Disabled</td>
-    </tr>
-  </table>
-</div>
-
-## Skip Intro
-Bypasses startup content for faster game launch.
-
-- `SkipSplashScreen`: Skips the developer splash screen.
-- `SkipAllIntro`: Skips all intro videos.
-
-Individual videos can also be skipped via the `[SkipIntro]` section in `EchoPatch.ini`.
-
-## Save Folder Redirection
-Redirects the save folder from `%PUBLIC%\Documents\` to `%USERPROFILE%\Documents\My Games\`.  
-Disabled by default, set `RedirectSaveFolder = 1` in `EchoPatch.ini` to enable.
-
-## Infinite Flashlight
-Removes battery limit and hides HUD indicator.  
-Enable with `InfiniteFlashlight = 1`.
-
-## Developer Console
-Restores the in-game developer console with a reimplemented frontend using [ImGui](https://github.com/ocornut/imgui), providing access to engine commands, variables and logging messages. Toggle with the Home key, configurable with `ConsoleKey`.
-
-- `ConsoleEnabled`: Set to `1` to enable the console.
-- `ConsoleKey`: Key that toggles the console, as a decimal [virtual-key code](https://learn.microsoft.com/en-us/windows/win32/inputdev/virtual-key-codes) (`36` = Home).
-- `DebugLevel`: Controls the verbosity of debug messages (0–15).
-- `ConsoleBufferLen`, `ConsoleHistoryLen`, `ConsoleAlpha`, `MoveConsole`: Default values of the console settings.
-- `LogOutputToFile`: Set to `1` to log all console output to a timestamped text file.
-
-<div align="center">
-  <table>
-    <tr>
-      <td width="75%"><img style="width:100%" src="https://raw.githubusercontent.com/Wemino/EchoPatch/main/assets/Console.png"></td>
-    </tr>
-    <tr>
-      <td align="center">Developer Console</td>
-    </tr>
-  </table>
-</div>
-
-## EAX Audio Fix
-Allows local DirectSound wrappers like [DSOAL](https://github.com/kcat/dsoal) to load correctly, enabling EAX and hardware audio mixing. The game normally uses COM to initialize DirectSound, which bypasses local DLLs and loads the system version instead. This fix intercepts that call and redirects it to the local wrapper.
-
-## Weapon Capacity Editor
-Customize max weapon capacity via `MaxWeaponCapacity` (0–10).  
-Enable with `EnableCustomMaxWeaponCapacity = 1`.  
-
-<img src="assets/WeaponCapacity.png" style="max-width:75%">
-
-> **Note:** Weapon capacity is tied to the save data. Lowering the capacity will not take effect on an existing save. Start a new save file to apply a reduced limit.
-
-## Door Bashing
-Lets melee attacks and explosions bash doors open, like in the expansions.  
-Enable with `DoorBashing = 1`.
-
-> **Note:** Only available for F.E.A.R., as Extraction Point and Perseus Mandate already have it.
-
-## Uncap Dismemberment
-Removes the limits on dismemberment. By default, the next 7 kills after a dismemberment cannot dismember, and no body gets dismembered while 2 dismembered bodies are in the level.  
-The chance of severing a limb is unchanged.  
-Enable with `UncapDismemberment = 1`.  
-It also lets `GibFrequencyCap` (0–10, 5 by default like the game) change how many kills have to pass after a body gibs before another body can gib, `0` removes the limit.
-
-## Disable PunkBuster Initialization
-Disables initialization of PunkBuster, the deprecated online anti-cheat service that shipped with the original game.  
-This prevents the game from loading unused background components.
-
-## ASI Plugin Loading
-Loads `.asi` plugins from a `plugins` folder next to the game.  
-Extraction Point and Perseus Mandate use the same `plugins` folder, next to `FEAR.exe`.
-
-## Configuration
-All features can be customized via the `EchoPatch.ini` file. Each setting includes detailed comments explaining its function and acceptable values. The patch uses sensible defaults that work for most users, but allows fine-tuning of every aspect.
-
-## EchoPatch Menu
-Adds an **EchoPatch** menu to Options to change several settings in-game, sorted into the **Graphics**, **Display**, **Mouse**, **Memory** and **Extra** categories.  
-Changes are saved to `EchoPatch.ini`. When a setting requires a restart, the game offers to restart once the menu is closed.  
-The menu can be disabled by setting `EchoPatchMenu = 0` in `EchoPatch.ini`.
-
-<div align="center">
-  <table>
-    <tr>
-      <td width="75%"><img style="width:100%" src="https://raw.githubusercontent.com/Wemino/EchoPatch/main/assets/EchoPatchMenu.png"></td>
-    </tr>
-    <tr>
-      <td align="center">EchoPatch Menu</td>
-    </tr>
-  </table>
-</div>
-
----
+## Reporting Issues
+Every Enhanced code change shows a popup if it fails to apply. If data mod fixes don't seem to work, check the `Default.archcfg` lines in [Data Mods](#data-mods) first. If something goes wrong, enable `ConsoleEnabled` and raise `DebugLevel` in `EchoPatch.ini`, reproduce the issue, and attach the log to an [issue](https://github.com/pytlivyy/EchoPatch-Enhanced/issues).
 
 ## Credits
-- [SDL3](https://www.libsdl.org/) for controller support.
-- [MinHook](https://github.com/TsudaKageyu/minhook) for hooking.  
-- [mINI](https://github.com/metayeti/mINI) for INI file handling.
-- [ImGui](https://github.com/ocornut/imgui) for the console interface.
-- [Methanhydrat](https://community.pcgamingwiki.com/files/file/789-directinput-fps-fix/) for identifying the FPS drop root cause.  
-- [Vityacv](https://github.com/Vityacv) for identifying the extra latency caused by SetWindowsHookEx.
-
-- [CRASHARKI](https://github.com/CRASHARKI) for the logo.
+- [Wemino](https://github.com/Wemino) for EchoPatch, which this project is built on.
+- See the [EchoPatch credits](https://github.com/Wemino/EchoPatch#credits) for the libraries and research EchoPatch uses.
