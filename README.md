@@ -71,7 +71,8 @@ All changes below are in the `main` branch. Each release's notes list the change
   - Weapons keep their original shape at any FOV, with no stretched hands or weapon backs.
   - Details meant to stay on screen stay there, like the Laser Carbine's ammo counter, which otherwise drops out of view above 90.
   - Parts of reloads meant to stay off screen stay hidden, like the Penetrator's magazine swinging back up.
-  - Looking down, the arms no longer clip through the legs, and the arms and weapon cast true-size shadows.
+  - Looking down, your legs look more accurate. With EchoPatch's Custom FOV pushing the camera forward, you see them from in front of your body: the thigh starts right under the camera and looks short and wide, dropping almost straight down to the boot. In Enhanced, seen from your eyes, the thigh runs naturally from the bottom of the screen to the boot at its true size and place, with the arms and weapon in front of it instead of clipping through it.
+  - The arms and weapon cast true-size shadows.
   - The camera never sits ahead of the body or closer to walls than the game intends.
 
 **Additions**
